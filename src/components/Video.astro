@@ -6,9 +6,10 @@ import { VIDEOS, type VideoName } from '@/consts';
 interface Props {
   video: VideoName;
   preload?: boolean;
+  maxResolution?: '720p' | '1080p' | '1440p' | '2160p';
 }
 
-const { video, preload = false, ...props } = Astro.props;
+const { video, preload = false, maxResolution = '720p', ...props } = Astro.props;
 const { playbackId, thumbnailUrl } = VIDEOS[video];
 ---
 
@@ -31,6 +32,7 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
       cap-rendition-to-player-size
       preload={preload ? 'auto' : 'none'}
       {...props}
+      max-resolution={maxResolution}
     >
     </mux-video>
     <img
@@ -171,11 +173,54 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
   import { supportsAttributeFunction } from '@/utils';
 
   class VideoPlayer extends MediaController {
-    constructor() {
-      super();
+    #playObserver: IntersectionObserver | null = null;
+    #preloadObserver: IntersectionObserver | null = null;
+    #motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    #inView = false;
+    #userPaused = false;
+    #reducedMotion = false;
+
+    connectedCallback() {
+      super.connectedCallback();
+      this.#reducedMotion = this.#motionQuery.matches;
+      this.#motionQuery.addEventListener('change', this.#onMotionChange);
+      document.addEventListener('visibilitychange', this.#onVisibility);
+      this.addEventListener('mediapauserequest', this.#onPauseRequest);
+      this.addEventListener('mediaplayrequest', this.#onPlayRequest);
+
+      this.#playObserver = new IntersectionObserver(([entry]) => {
+        const wasInView = this.#inView;
+        this.#inView = entry.isIntersecting;
+        if (wasInView && !this.#inView) this.#userPaused = false;
+        this.#syncPlayback();
+      }, { threshold: 0.25 });
+      this.#playObserver.observe(this);
+
+      this.#preloadObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        const media = this.media;
+        if (media && media.getAttribute('preload') !== 'auto') media.setAttribute('preload', 'auto');
+        this.#preloadObserver?.disconnect();
+        this.#preloadObserver = null;
+      }, { rootMargin: '50% 0px', threshold: 0 });
+      this.#preloadObserver.observe(this);
     }
 
-    attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    disconnectedCallback() {
+      this.#playObserver?.disconnect();
+      this.#playObserver = null;
+      this.#preloadObserver?.disconnect();
+      this.#preloadObserver = null;
+      this.#motionQuery.removeEventListener('change', this.#onMotionChange);
+      document.removeEventListener('visibilitychange', this.#onVisibility);
+      this.removeEventListener('mediapauserequest', this.#onPauseRequest);
+      this.removeEventListener('mediaplayrequest', this.#onPlayRequest);
+      const media = this.media;
+      super.disconnectedCallback();
+      media?.pause();
+    }
+
+    attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
       super.attributeChangedCallback(name, oldValue, newValue);
       if (supportsAttributeFunction()) return;
       if (name !== 'mediacurrenttime' && name !== 'mediaduration') return;
@@ -183,6 +228,44 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
       const duration = Number(this.getAttribute('mediaduration'));
       const progress = duration > 0 && Number.isFinite(current) ? current / duration : 0;
       this.style.setProperty('--video-player-progress', String(1 - progress));
+    }
+
+    #onMotionChange = () => {
+      this.#reducedMotion = this.#motionQuery.matches;
+      this.#syncPlayback();
+    };
+
+    #onVisibility = () => {
+      this.#syncPlayback();
+    };
+
+    #onPauseRequest = () => {
+      this.#userPaused = true;
+    };
+
+    #onPlayRequest = () => {
+      this.#userPaused = false;
+    };
+
+    #syncPlayback() {
+      const shouldPlay = this.#inView && !document.hidden && !this.#userPaused && !this.#reducedMotion;
+      if (shouldPlay) {
+        this.#play();
+        return;
+      }
+      this.#pause();
+    }
+
+    #play() {
+      const media = this.media;
+      if (!media || !media.paused) return;
+      void media.play()?.catch(() => {});
+    }
+
+    #pause() {
+      const media = this.media;
+      if (!media || media.paused) return;
+      media.pause();
     }
   }
 

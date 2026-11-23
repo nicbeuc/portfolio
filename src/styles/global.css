@@ -199,6 +199,10 @@ section {
   max-width: 100%;
 }
 
+p {
+  line-height: 1.5;
+}
+
 /* Typography */
 
 h1,

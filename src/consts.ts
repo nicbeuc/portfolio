@@ -95,7 +95,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     title: 'Xül Beer Company',
-    description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+    description: `With plans to expand to the Nashville market and to grow their nationwide distribution network, Xül Beer Company needed a website that was easily scalable and future-proof, while still allowing for its unmistakeable visual identity to shine through. Our redesign focused on a more robust organization system for the brewery's beer archive and a more cohesive visual experience for visitors that reinforced the brand's position as a nationally recognized craft brewery.`,
     agency: 'Make Me Modern',
     roles: ['Design', 'Development'],
     media: [
@@ -280,3 +280,192 @@ export const PROJECTS: Project[] = [
     ],
   },
 ];
+
+// export const PROJECTS: Project[] = [
+//   {
+//     title: 'Xül Beer Company',
+//     description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+//     agency: 'Make Me Modern',
+//     roles: ['Design', 'Development'],
+//     media: [
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'image',
+//         name: 'xul-beer-mobile',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'image',
+//         name: 'xul-password',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'image',
+//         name: 'xul-finder',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//     ],
+//   },
+//   {
+//     title: 'R. Chiara',
+//     description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+//     agency: 'Make Me Modern',
+//     roles: ['Design', 'Development'],
+//     media: [
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'image',
+//         name: 'rchiara-plp-pdp',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'image',
+//         name: 'rchiara-resetting',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//     ],
+//   },
+//   {
+//     title: 'Wide Eyes Paper Co.',
+//     description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+//     agency: 'Make Me Modern',
+//     roles: ['Design', 'Development'],
+//     media: [
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'image',
+//         name: 'wepco-details',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'image',
+//         name: 'wepco-design-system',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'portrait',
+//         span: 'half',
+//       },
+//       {
+//         type: 'video',
+//         name: 'demo',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//       {
+//         type: 'image',
+//         name: 'wepco-mobile-views',
+//         orientation: 'landscape',
+//         span: 'full',
+//       },
+//     ],
+//   },
+// ];
