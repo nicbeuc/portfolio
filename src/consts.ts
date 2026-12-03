@@ -92,223 +92,34 @@ export type Project = {
   media: ProjectMedia[];
 };
 
-export const PROJECTS: Project[] = [
-  {
-    title: 'Xül Beer Company',
-    description: `With plans to expand to the Nashville market and to grow their nationwide distribution network, Xül Beer Company needed a website that was easily scalable and future-proof, while still allowing for its unmistakeable visual identity to shine through. Our redesign focused on a more robust organization system for the brewery's beer archive and a more cohesive visual experience for visitors that reinforced the brand's position as a nationally recognized craft brewery.`,
-    agency: 'Make Me Modern',
-    roles: ['Design', 'Development'],
-    media: [
-      {
-        type: 'video',
-        name: 'xul-scroll',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'video',
-        name: 'xul-foil',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'xul-menu',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'xul-beers',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'image',
-        name: 'xul-beer-mobile',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'xul-pagination',
-        orientation: 'landscape',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'xul-button',
-        orientation: 'landscape',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'xul-index',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'image',
-        name: 'xul-password',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'xul-crew',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'image',
-        name: 'xul-finder',
-        orientation: 'landscape',
-        span: 'full',
-      },
-    ],
-  },
-  {
-    title: 'R. Chiara',
-    description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
-    agency: 'Make Me Modern',
-    roles: ['Design', 'Development'],
-    media: [
-      {
-        type: 'video',
-        name: 'rchiara-overview',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'image',
-        name: 'rchiara-plp-pdp',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'rchiara-typography',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'rchiara-pdp-showcase',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'video',
-        name: 'rchiara-banners',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'image',
-        name: 'rchiara-resetting',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'rchiara-cards',
-        orientation: 'landscape',
-        span: 'full',
-      },
-    ],
-  },
-  {
-    title: 'Wide Eyes Paper Co.',
-    description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
-    agency: 'Make Me Modern',
-    roles: ['Design', 'Development'],
-    media: [
-      {
-        type: 'video',
-        name: 'wepco-showcase',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'image',
-        name: 'wepco-details',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'wepco-stamps',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'image',
-        name: 'wepco-design-system',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'video',
-        name: 'wepco-faq',
-        orientation: 'landscape',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'wepco-hover',
-        orientation: 'landscape',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'wepco-inspiration',
-        orientation: 'portrait',
-        span: 'half',
-      },
-      {
-        type: 'video',
-        name: 'wepco-services',
-        orientation: 'landscape',
-        span: 'full',
-      },
-      {
-        type: 'image',
-        name: 'wepco-mobile-views',
-        orientation: 'landscape',
-        span: 'full',
-      },
-    ],
-  },
-];
-
 // export const PROJECTS: Project[] = [
 //   {
 //     title: 'Xül Beer Company',
-//     description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+//     description: `With plans to expand to the Nashville market and to grow their nationwide distribution network, Xül Beer Company needed a website that was easily scalable and future-proof, while still allowing for its unmistakeable visual identity to shine through. Our redesign focused on a more robust organization system for the brewery's beer archive and a more cohesive visual experience for visitors that reinforced the brand's position as a nationally recognized craft brewery.`,
 //     agency: 'Make Me Modern',
 //     roles: ['Design', 'Development'],
 //     media: [
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-scroll',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-foil',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-menu',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-beers',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
@@ -320,19 +131,19 @@ export const PROJECTS: Project[] = [
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-pagination',
 //         orientation: 'landscape',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-button',
 //         orientation: 'landscape',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-index',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
@@ -344,7 +155,7 @@ export const PROJECTS: Project[] = [
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'xul-crew',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
@@ -358,13 +169,13 @@ export const PROJECTS: Project[] = [
 //   },
 //   {
 //     title: 'R. Chiara',
-//     description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+//     description: `As a boutique fine jewelry brand based in the heart of NYC’s famous diamond district, R. Chiara needed a refreshed website that better showcased their uniquely handcrafted pieces while also providing an agile backend framework to facilitate quick and seamless promotional changeovers throughout the year. Our redesign tackled both of these challenges while also establishing a more cohesive design language that helped to elevate the brand's online presence.`,
 //     agency: 'Make Me Modern',
 //     roles: ['Design', 'Development'],
 //     media: [
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'rchiara-overview',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
@@ -376,19 +187,19 @@ export const PROJECTS: Project[] = [
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'rchiara-typography',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'rchiara-pdp-showcase',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'rchiara-banners',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
@@ -400,7 +211,7 @@ export const PROJECTS: Project[] = [
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'rchiara-cards',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
@@ -408,13 +219,13 @@ export const PROJECTS: Project[] = [
 //   },
 //   {
 //     title: 'Wide Eyes Paper Co.',
-//     description: 'Fugiat ullamco commodo cillum nostrud velit amet minim qui nostrud qui laborum dolore eiusmod. Voluptate ex est labore id culpa amet voluptate consequat amet labore do sunt. Laborum nisi officia est nostrud dolor nisi ad labore mollit. Irure consequat esse esse.',
+//     description: `Wide Eyes Paper Co.'s unique hand-crafted stationery offerings needed a more robust website that helped to better showcase the fine details of each piece while also providing a more seamless shopping experience for potential customers. We approached the redesign by first streamlining the journey from discovery to customization to checkout and crafted a design system that spoke to the expressiveness of the handmade pieces, which allowed the brand's unique style to take center stage.`,
 //     agency: 'Make Me Modern',
 //     roles: ['Design', 'Development'],
 //     media: [
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'wepco-showcase',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
@@ -426,7 +237,7 @@ export const PROJECTS: Project[] = [
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'wepco-stamps',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
@@ -438,25 +249,25 @@ export const PROJECTS: Project[] = [
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'wepco-faq',
 //         orientation: 'landscape',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'wepco-hover',
 //         orientation: 'landscape',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'wepco-inspiration',
 //         orientation: 'portrait',
 //         span: 'half',
 //       },
 //       {
 //         type: 'video',
-//         name: 'demo',
+//         name: 'wepco-services',
 //         orientation: 'landscape',
 //         span: 'full',
 //       },
@@ -469,3 +280,192 @@ export const PROJECTS: Project[] = [
 //     ],
 //   },
 // ];
+
+export const PROJECTS: Project[] = [
+  {
+    title: 'Xül Beer Company',
+    description: `With plans to expand to the Nashville market and to grow their nationwide distribution network, Xül Beer Company needed a website that was easily scalable and future-proof, while still allowing for its unmistakeable visual identity to shine through. Our redesign focused on a more robust organization system for the brewery's beer archive and a more cohesive visual experience for visitors that reinforced the brand's position as a nationally recognized craft brewery.`,
+    agency: 'Make Me Modern',
+    roles: ['Design', 'Development'],
+    media: [
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'image',
+        name: 'xul-beer-mobile',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'image',
+        name: 'xul-password',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'image',
+        name: 'xul-finder',
+        orientation: 'landscape',
+        span: 'full',
+      },
+    ],
+  },
+  {
+    title: 'R. Chiara',
+    description: `As a boutique fine jewelry brand based in the heart of NYC’s famous diamond district, R. Chiara needed a refreshed website that better showcased their uniquely handcrafted pieces while also providing an agile backend framework to facilitate quick and seamless promotional changeovers throughout the year. Our redesign tackled both of these challenges while also establishing a more cohesive design language that helped to elevate the brand's online presence.`,
+    agency: 'Make Me Modern',
+    roles: ['Design', 'Development'],
+    media: [
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'image',
+        name: 'rchiara-plp-pdp',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'image',
+        name: 'rchiara-resetting',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+    ],
+  },
+  {
+    title: 'Wide Eyes Paper Co.',
+    description: `Wide Eyes Paper Co.'s unique hand-crafted stationery offerings needed a more robust website that helped to better showcase the fine details of each piece while also providing a more seamless shopping experience for potential customers. We approached the redesign by first streamlining the journey from discovery to customization to checkout and crafted a design system that spoke to the expressiveness of the handmade pieces, which allowed the brand's unique style to take center stage.`,
+    agency: 'Make Me Modern',
+    roles: ['Design', 'Development'],
+    media: [
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'image',
+        name: 'wepco-details',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'image',
+        name: 'wepco-design-system',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'portrait',
+        span: 'half',
+      },
+      {
+        type: 'video',
+        name: 'demo',
+        orientation: 'landscape',
+        span: 'full',
+      },
+      {
+        type: 'image',
+        name: 'wepco-mobile-views',
+        orientation: 'landscape',
+        span: 'full',
+      },
+    ],
+  },
+];
