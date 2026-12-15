@@ -26,7 +26,9 @@ const currentYear = new Date().getFullYear();
 
 <style>
   footer {
-    min-height: var(--page-height-basis);
+    /* A definite height keeps the flexible row above the copyright with subgrid. */
+    block-size: var(--page-height-basis);
+    min-block-size: min-content;
     display: grid;
     align-items: start;
     grid-template-columns: subgrid;
@@ -35,11 +37,6 @@ const currentYear = new Date().getFullYear();
     position: relative;
     z-index: 2;
     background: linear-gradient(to bottom, transparent , var(--color-background) 25%);
-
-    /* Weird bug in Chrome where the opposite of the above property takes effect */
-    @supports (not (-webkit-hyphens:none)) and (not (-moz-appearance:none)) and (list-style-type:"*") {
-      grid-template-rows: auto 1fr;
-    }
 
     @media (width < 990px) {
       background: var(--color-background);

@@ -65,6 +65,8 @@ export type Span = 'half' | 'full';
 
 export type Orientation = 'landscape' | 'portrait';
 
+/* Project Types */
+
 export type ProjectRole = 'Strategy' | 'Design' | 'Development';
 
 type ProjectMediaBase = {
@@ -467,5 +469,271 @@ export const PROJECTS: Project[] = [
         span: 'full',
       },
     ],
+  },
+];
+
+/* Archive */
+
+/* Archive Images */
+
+const ARCHIVE_IMAGE_MODULES = import.meta.glob<ImageMetadata>(
+  './assets/archive-images/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true, import: 'default' },
+);
+
+export const ARCHIVE_IMAGES = Object.fromEntries(
+  Object.entries(ARCHIVE_IMAGE_MODULES).map(([path, image]) => {
+    const filename = path.split('/').pop()!;
+    const name = filename.replace(/\.[^.]+$/, '');
+    return [name, image];
+  }),
+);
+
+export function getArchiveImage(name: string) {
+  const image = ARCHIVE_IMAGES[name];
+  if (!image) throw new Error(`Unknown archive image: ${name}`);
+  return image;
+}
+
+/* Archive Types */
+
+type ArchiveTile = {
+  id: string;
+  title: string;
+  year: number;
+  orientation: Orientation | 'square';
+} & (
+  | { type: 'image'; name: string; alt: string }
+  | { type: 'video'; name: VideoName }
+);
+
+const demoArchiveImage = {
+  type: 'image',
+  name: 'rchiara-plp-pdp',
+  alt: 'Product listing and product detail page designs',
+} as const;
+
+const demoArchiveVideo = { type: 'video', name: 'demo' } as const;
+
+// export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
+//   { id: 'archive-01', title: 'Studio Studies', year: 2026, orientation: 'portrait', ...demoArchiveVideo },
+//   { id: 'archive-02', title: 'Web Explorations', year: 2026, orientation: 'landscape', ...demoArchiveImage },
+//   { id: 'archive-03', title: 'Motion Tests', year: 2025, orientation: 'square', ...demoArchiveVideo },
+//   { id: 'archive-04', title: 'Mobile Concepts', year: 2025, orientation: 'portrait', ...demoArchiveImage },
+//   { id: 'archive-05', title: 'Interaction Studies', year: 2024, orientation: 'landscape', ...demoArchiveVideo },
+//   { id: 'archive-06', title: 'Layout Studies', year: 2024, orientation: 'square', ...demoArchiveImage },
+//   { id: 'archive-07', title: 'Small Screens', year: 2023, orientation: 'portrait', ...demoArchiveVideo },
+//   { id: 'archive-08', title: 'Digital Sketches', year: 2022, orientation: 'landscape', ...demoArchiveImage },
+//   { id: 'archive-09', title: 'Early Experiments', year: 2021, orientation: 'square', ...demoArchiveImage },
+// ];
+
+export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
+  {
+    id: 'wt-archive-2',
+    title: 'SOFI TUKKER',
+    year: 2023,
+    orientation: 'portrait',
+    type: 'image',
+    name: 'wt-archive-2',
+    alt: 'Mobile view of WET TENNIS merch store product detail page'
+  },
+  {
+    id: 'm3-archive-1',
+    title: 'Make Me Modern',
+    year: 2024,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'm3-archive-1',
+    alt: 'Desktop view of the Make Me Modern homepage'
+  },
+  {
+    id: 'sims-archive-3',
+    title: 'The Sims',
+    year: 2023,
+    orientation: 'square',
+    type: 'image',
+    name: 'sims-archive-3',
+    alt: 'Detailed view of product card components from The Sims merch store'
+  },
+  {
+    id: 'rembco-archive',
+    title: 'Rembco',
+    year: 2025,
+    orientation: 'portrait',
+    ...demoArchiveVideo
+  },
+  {
+    id: 'ohb-archive-1',
+    title: 'Orange Hat Brewing Co.',
+    year: 2021,
+    orientation: 'square',
+    type: 'image',
+    name: 'ohb-archive-1',
+    alt: 'Person wearing a green shirt with the DIPA Month design'
+  },
+  {
+    id: 'mcnabb-archive-2',
+    title: 'The McNabb Center',
+    year: 2024,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'mcnabb-archive-2',
+    alt: 'McNabb Center website design language'
+  },
+  {
+    id: 'challenger-archive-2',
+    title: 'Knoxville Challenger',
+    year: 2025,
+    orientation: 'portrait',
+    type: 'image',
+    name: 'challenger-archive-2',
+    alt: 'Mobile view of Knoxville Challenger website pages'
+  },
+  {
+    id: 'sims-archive-1',
+    title: 'The Sims',
+    year: 2023,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'sims-archive-1',
+    alt: 'Desktop view of The Sims merch store homepage'
+  },
+  {
+    id: 'm3-archive-2',
+    title: 'Make Me Modern',
+    year: 2025,
+    orientation: 'square',
+    ...demoArchiveVideo
+  },
+  {
+    id: 'shack-archive-1',
+    title: 'Shake Shack',
+    year: 2023,
+    orientation: 'portrait',
+    type: 'image',
+    name: 'shack-archive-1',
+    alt: 'Mobile view of Shake Shack merch store website pages'
+  },
+  {
+    id: 'wt-archive-1',
+    title: 'SOFI TUKKER',
+    year: 2023,
+    orientation: 'square',
+    type: 'image',
+    name: 'wt-archive-1',
+    alt: 'Desktop view of the WET TENNIS merch store homepage'
+  },
+  {
+    id: 'ambition-archive-2',
+    title: 'Ambition',
+    year: 2024,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'ambition-archive-2',
+    alt: 'Desktop view of the Ambition Skills Assessment landing page'
+  },
+  {
+    id: 'ohb-archive-2',
+    title: 'Orange Hat Brewing Co.',
+    year: 2021,
+    orientation: 'square',
+    type: 'image',
+    name: 'ohb-archive-2',
+    alt: 'Canvas tote bag with Mug Club design'
+  },
+  {
+    id: 'mcnabb-archive-3',
+    title: 'The McNabb Center',
+    year: 2023,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'mcnabb-archive-3',
+    alt: 'Desktop view of the The McNabb Center website homepage'
+  },
+  {
+    id: 'm3-archive-3',
+    title: 'Make Me Modern',
+    year: 2025,
+    orientation: 'portrait',
+    ...demoArchiveVideo
+  },
+  {
+    id: 'sims-archive-2',
+    title: 'The Sims',
+    year: 2023,
+    orientation: 'square',
+    type: 'image',
+    name: 'sims-archive-2',
+    alt: 'Detailed view of the footer component from the The Sims merch store'
+  },
+  {
+    id: 'mcnabb-archive-3',
+    title: 'The McNabb Center',
+    year: 2024,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'mcnabb-archive-3',
+    alt: 'Desktop view of the The McNabb Center website About page'
+  },
+  {
+    id: 'ambition-archive-1',
+    title: 'Ambition',
+    year: 2024,
+    orientation: 'square',
+    type: 'image',
+    name: 'ambition-archive-1',
+    alt: 'Detailed view of the design language used across the Ambition website'
+  },
+  {
+    id: 'challenger-archive-1',
+    title: 'Knoxville Challenger',
+    year: 2024,
+    orientation: 'landscape',
+    type: 'image',
+    name: 'challenger-archive-1',
+    alt: 'Detailed view of tournament bracket component from Knoxville Challenger website'
+  },
+  {
+    id: 'shack-archive-3',
+    title: 'Shake Shack',
+    year: 2023,
+    orientation: 'square',
+    type: 'image',
+    name: 'shack-archive-3',
+    alt: 'Detailed view of the cart component from the Shake Shack merch store'
+  },
+  {
+    id: 'boomco-archive',
+    title: 'BoomCo',
+    year: 2023,
+    orientation: 'square',
+    type: 'image',
+    name: 'boomco-archive',
+    alt: 'Detailed view of equipment cards from the BoomCo website'
+  },
+  {
+    id: 'mcnabb-archive-1',
+    title: 'The McNabb Center',
+    year: 2023,
+    orientation: 'portrait',
+    type: 'image',
+    name: 'mcnabb-archive-1',
+    alt: 'Mobile view of the The McNabb Center website homepage'
+  },
+  {
+    id: 'ohb-archive-3',
+    title: 'Orange Hat Brewing Co.',
+    year: 2021,
+    orientation: 'square',
+    type: 'image',
+    name: 'ohb-archive-3',
+    alt: 'Detailed view of coasters with Homegrown Lager design'
+  },
+  {
+    id: 'shack-archive-2',
+    title: 'Shake Shack',
+    year: 2023,
+    orientation: 'square',
+    ...demoArchiveVideo
   },
 ];

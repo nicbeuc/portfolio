@@ -32,8 +32,7 @@ import Video from '@/components/Video.astro';
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: view()) {
-        will-change: margin-inline, border-radius;
+      @supports (animation-timeline: scroll(y root)) and (animation-range: 1px 2px) {
         animation: wrapperExpand linear forwards;
         animation-timeline: scroll(y root);
         animation-range-start: 1px;

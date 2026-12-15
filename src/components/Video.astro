@@ -41,7 +41,7 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
       width="100%"
       height="100%"
       alt=""
-      fetchpriority={preload ? 'high' : 'low'}
+      fetchpriority={preload ? 'high' : undefined}
       loading={preload ? 'eager' : 'lazy'}
     />
     <media-control-bar>
@@ -172,6 +172,8 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
   import { MediaController } from 'media-chrome';
   import { supportsAttributeFunction } from '@/utils';
 
+  const PLAY_THRESHOLD = 0.25;
+
   class VideoPlayer extends MediaController {
     #playObserver: IntersectionObserver | null = null;
     #preloadObserver: IntersectionObserver | null = null;
@@ -188,22 +190,24 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
       this.addEventListener('mediapauserequest', this.#onPauseRequest);
       this.addEventListener('mediaplayrequest', this.#onPlayRequest);
 
-      this.#playObserver = new IntersectionObserver(([entry]) => {
-        const wasInView = this.#inView;
-        this.#inView = entry.isIntersecting;
-        if (wasInView && !this.#inView) this.#userPaused = false;
+      this.#playObserver = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        this.#inView = entry.intersectionRatio >= PLAY_THRESHOLD;
+        // Keep a manual pause as the player crosses the playback threshold.
+        if (entries.some(({ intersectionRatio }) => intersectionRatio === 0)) this.#userPaused = false;
         this.#syncPlayback();
-      }, { threshold: 0.25 });
+      }, { threshold: [0, PLAY_THRESHOLD] });
       this.#playObserver.observe(this);
 
-      this.#preloadObserver = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        const media = this.media;
-        if (media && media.getAttribute('preload') !== 'auto') media.setAttribute('preload', 'auto');
-        this.#preloadObserver?.disconnect();
-        this.#preloadObserver = null;
-      }, { rootMargin: '50% 0px', threshold: 0 });
-      this.#preloadObserver.observe(this);
+      if (this.querySelector('mux-video')?.getAttribute('preload') !== 'auto') {
+        this.#preloadObserver = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.media?.setAttribute('preload', 'auto');
+          this.#preloadObserver?.disconnect();
+          this.#preloadObserver = null;
+        }, { rootMargin: '50% 0px' });
+        this.#preloadObserver.observe(this);
+      }
     }
 
     disconnectedCallback() {

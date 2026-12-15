@@ -1,0 +1,363 @@
+---
+import { Image } from 'astro:assets';
+import Video from '@/components/Video.astro';
+import { ARCHIVE_ITEMS, getArchiveImage } from '@/consts';
+---
+
+<archive-marquee>
+  <div class="viewport" data-viewport role="region" aria-label="Archive tiles" tabindex="0">
+    <ul class="track" data-track role="list">
+      {ARCHIVE_ITEMS.map((item) => (
+        <li class="tile" data-tile={item.id} data-orientation={item.orientation}
+          tabindex={item.type === 'image' ? 0 : -1}>
+          <figure>
+            {item.type === 'image' ? (
+              <Image src={getArchiveImage(item.name)} alt={item.alt} loading="lazy"
+                widths={[240, 320, 480, 640, 960, 1280]}
+                sizes={item.orientation === 'landscape' ? '(max-width: 768px) 66vw, clamp(13rem, 40vw, 32rem)' : '(max-width: 768px) 80vw, clamp(10rem, 33vw, 24rem)'} />
+            ) : (
+              <Video video={item.name} />
+            )}
+            <figcaption class="caption">
+              <span>{item.title}</span>
+              <span class="year">{item.year}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</archive-marquee>
+
+<style>
+  archive-marquee {
+    display: block;
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+    margin-block-start: var(--spacing-04);
+    margin-inline: calc(-1 * var(--page-margin-x));
+  }
+
+  .viewport {
+    overflow-x: auto;
+  }
+
+  archive-marquee[data-looping] .viewport {
+    overflow: clip;
+  }
+
+  .track {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(.5rem, 1vw, 1rem);
+    inline-size: max-content;
+  }
+
+  .tile {
+    --tile-width: clamp(10rem, 33vw, 24rem);
+    --video-player-aspect-ratio: 1 / 1;
+    flex: none;
+    inline-size: var(--tile-width);
+
+    @media (width < 768px) {
+      --tile-width: min(40rem, 66vw);
+    }
+  }
+
+  .tile[data-orientation="portrait"] {
+    --video-player-aspect-ratio: 1215 / 1620;
+  }
+
+  .tile[data-orientation="landscape"] {
+    --tile-width: clamp(13rem, 40vw, 32rem);
+    --video-player-aspect-ratio: 16 / 9;
+
+    @media (width < 768px) {
+      --tile-width: min(60rem, 80vw);
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: var(--video-player-aspect-ratio);
+    object-fit: cover;
+    border-radius: var(--border-radius-global);
+  }
+
+  .caption {
+    display: grid;
+    gap: var(--spacing-005);
+    margin-block-start: var(--spacing-01);
+    font-size: var(--font-size-body-sm);
+    opacity: 0;
+  }
+
+  .tile:focus-within .caption {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .tile:hover .caption {
+      opacity: 1;
+    }
+  }
+
+  .year {
+    color: var(--color-foreground-dimmed);
+  }
+
+  .tile:focus-visible,
+  .viewport:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+</style>
+
+<script>
+  const SPEED = 60; // CSS pixels per second.
+  const HOVER_RATE = 0.125;
+  const RATE_RAMP_MS = 500;
+
+  class ArchiveMarquee extends HTMLElement {
+    #viewport?: HTMLElement;
+    #track?: HTMLElement;
+    #tiles: HTMLElement[] = [];
+    #lifecycle?: AbortController;
+    #resize?: ResizeObserver;
+    #visibility?: IntersectionObserver;
+    #canAnimate = matchMedia('(prefers-reduced-motion: no-preference)');
+    #canHover = matchMedia('(hover: hover)');
+    #animations: Animation[] = [];
+    #geometry = '';
+    #duration = 0;
+    #visible = false;
+    #hovered = false;
+    #reading = false;
+    #pointerFocus = false;
+    #rate = 1;
+    #rateFrame: number | null = null;
+
+    connectedCallback() {
+      if (this.#lifecycle) return;
+      const viewport = this.querySelector<HTMLElement>('[data-viewport]');
+      const track = this.querySelector<HTMLElement>('[data-track]');
+      if (!viewport || !track) return;
+
+      this.#viewport = viewport;
+      this.#track = track;
+      this.#tiles = [...track.querySelectorAll<HTMLElement>('[data-tile]')];
+      this.#lifecycle = new AbortController();
+      const { signal } = this.#lifecycle;
+
+      viewport.addEventListener('pointerdown', () => { this.#pointerFocus = true; }, { capture: true, signal });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') this.#pointerFocus = false;
+      }, { capture: true, signal });
+      viewport.addEventListener('focusin', this.#onFocusIn, { signal });
+      viewport.addEventListener('focusout', this.#onFocusOut, { signal });
+      viewport.addEventListener('click', this.#onTileClick, { signal });
+
+      if (!Element.prototype.animate || !window.ResizeObserver || !window.IntersectionObserver) return;
+
+      this.#hovered = this.#canHover.matches && this.#tiles.some((tile) => tile.matches(':hover'));
+      this.#rate = this.#targetRate();
+      viewport.addEventListener('pointerover', this.#onTilePointerBoundary, { signal });
+      viewport.addEventListener('pointerout', this.#onTilePointerBoundary, { signal });
+      this.#canAnimate.addEventListener('change', this.#refresh, { signal });
+      document.addEventListener('visibilitychange', this.#syncPlayback, { signal });
+
+      this.#resize = new ResizeObserver(this.#refresh);
+      this.#resize.observe(viewport);
+      this.#tiles.forEach((tile) => this.#resize?.observe(tile));
+      this.#resize.observe(track);
+      this.#visibility = new IntersectionObserver((entries) => {
+        this.#visible = entries[entries.length - 1].isIntersecting;
+        this.#syncPlayback();
+      });
+      this.#visibility.observe(viewport);
+    }
+
+    disconnectedCallback() {
+      this.#lifecycle?.abort();
+      this.#lifecycle = undefined;
+      this.#resize?.disconnect();
+      this.#resize = undefined;
+      this.#visibility?.disconnect();
+      this.#visibility = undefined;
+      this.#stopLoop();
+      this.#visible = this.#hovered = this.#reading = this.#pointerFocus = false;
+    }
+
+    #refresh = () => {
+      const viewport = this.#viewport;
+      const track = this.#track;
+      if (!viewport || !track || !this.#resize) return;
+
+      // Transforms alter tile positions but not their widths. The flex gap and
+      // these widths are enough to recover every tile's unanimated position.
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const widths = this.#tiles.map((tile) => tile.getBoundingClientRect().width);
+      const loopWidth = widths.reduce((total, width) => total + width + gap, 0);
+      const visibleWidth = viewport.getBoundingClientRect().width;
+      const canLoop = this.#canAnimate.matches && visibleWidth > 0 && widths.length > 1
+        && loopWidth >= visibleWidth + Math.max(...widths);
+      if (!canLoop || this.#reading) {
+        this.#stopLoop();
+        return;
+      }
+
+      const geometry = [gap, ...widths].join(',');
+      if (geometry === this.#geometry) return;
+
+      const elapsed = this.#animations.length
+        ? Number(this.#animations[0].currentTime ?? 0) % this.#duration
+        : viewport.scrollLeft / SPEED * 1000;
+      this.#animations.forEach((animation) => animation.cancel());
+      this.#geometry = geometry;
+      this.#duration = loopWidth / SPEED * 1000;
+      viewport.scrollLeft = 0;
+      this.setAttribute('data-looping', '');
+
+      let start = 0;
+      this.#animations = this.#tiles.map((tile, index) => {
+        const end = -widths[index] - start;
+        const from = end + loopWidth;
+        start += widths[index] + gap;
+        const animation = tile.animate([
+          { transform: `translateX(${from}px)` },
+          { transform: `translateX(${end}px)` },
+        ], {
+          duration: this.#duration,
+          iterations: Infinity,
+          // At time zero every tile has a translation of zero.
+          delay: -from / SPEED * 1000,
+        });
+        animation.playbackRate = this.#rate;
+        animation.currentTime = elapsed;
+        return animation;
+      });
+      this.#syncPlayback();
+    };
+
+    #stopLoop() {
+      this.#cancelRateRamp();
+      this.#rate = this.#targetRate();
+      this.#animations.forEach((animation) => animation.cancel());
+      this.#animations = [];
+      this.#geometry = '';
+      this.removeAttribute('data-looping');
+    }
+
+    #isPaused() {
+      return !this.#visible || document.hidden;
+    }
+
+    #syncPlayback = () => {
+      const paused = this.#isPaused();
+      for (const animation of this.#animations) {
+        if (paused && animation.playState !== 'paused') animation.pause();
+        if (!paused && animation.playState === 'paused') animation.play();
+      }
+      if (paused && this.#rateFrame !== null) {
+        this.#cancelRateRamp();
+        this.#applyRate(this.#targetRate());
+      }
+    };
+
+    #onTilePointerBoundary = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      // Use the pointer's destination so moving between tile descendants or
+      // directly onto another tile does not restart the speed ramp.
+      const target = event.type === 'pointerout' ? event.relatedTarget : event.target;
+      const tile = target instanceof Element ? target.closest('[data-tile]') : null;
+      this.#setHovered(tile !== null && this.#track?.contains(tile) === true);
+    };
+
+    #setHovered(hovered: boolean) {
+      if (hovered === this.#hovered) return;
+      this.#hovered = hovered;
+      this.#cancelRateRamp();
+
+      const to = this.#targetRate();
+      if (this.#isPaused() || !this.#animations.length) {
+        this.#applyRate(to);
+        return;
+      }
+
+      const from = this.#rate;
+      if (from === to) return;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min(1, Math.max(0, (now - start) / RATE_RAMP_MS));
+        const eased = 1 - (1 - progress) ** 3;
+        this.#applyRate(from + (to - from) * eased);
+        this.#rateFrame = progress < 1 ? requestAnimationFrame(tick) : null;
+      };
+      this.#rateFrame = requestAnimationFrame(tick);
+    }
+
+    #targetRate() {
+      return this.#hovered ? HOVER_RATE : 1;
+    }
+
+    #cancelRateRamp() {
+      if (this.#rateFrame !== null) cancelAnimationFrame(this.#rateFrame);
+      this.#rateFrame = null;
+    }
+
+    #applyRate(rate: number) {
+      if (rate === this.#rate) return;
+      this.#rate = rate;
+      for (const animation of this.#animations) {
+        animation.updatePlaybackRate(rate);
+      }
+    }
+
+    #onFocusIn = (event: FocusEvent) => {
+      const viewport = this.#viewport;
+      if (!viewport || this.#pointerFocus) return;
+      const keyboardFocus = event.composedPath().some(
+        (node) => node instanceof Element && node.matches(':focus-visible'),
+      );
+      if (!keyboardFocus) return;
+
+      // Only keyboard focus switches to the original row, where focus order
+      // and scroll order agree. A pointer click leaves the marquee running.
+      this.#reading = true;
+      this.#stopLoop();
+      const tile = (event.target as Element).closest<HTMLElement>('[data-tile]');
+      if (tile) {
+        const bounds = viewport.getBoundingClientRect();
+        const rect = tile.getBoundingClientRect();
+        if (rect.left < bounds.left) viewport.scrollLeft += rect.left - bounds.left;
+        else if (rect.right > bounds.right) viewport.scrollLeft += rect.right - bounds.right;
+      }
+    };
+
+    #onFocusOut = () => {
+      const lifecycle = this.#lifecycle;
+      queueMicrotask(() => {
+        if (this.#lifecycle !== lifecycle || !this.#reading || this.#viewport?.matches(':focus-within')) return;
+        this.#reading = false;
+        this.#refresh();
+      });
+    };
+
+    #onTileClick = (event: MouseEvent) => {
+      if (!(event instanceof PointerEvent && event.pointerType === 'touch') && this.#canHover.matches) return;
+      const path = event.composedPath();
+      if (path.some((node) => node instanceof Element && node.matches('media-play-button, button, a'))) return;
+      const tile = path.find((node): node is HTMLElement =>
+        node instanceof HTMLElement && node.hasAttribute('data-tile'));
+      tile?.focus({ preventScroll: true });
+    };
+  }
+
+  customElements.define('archive-marquee', ArchiveMarquee);
+</script>

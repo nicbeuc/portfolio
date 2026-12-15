@@ -14,6 +14,13 @@ interface Props {
 }
 
 const { title, index, projectCount, description, agency, roles, media } = Astro.props;
+
+const imageWidths = [320, 480, 640, 960, 1280, 1600, 1920, 2560];
+// Match the stacked, two-up, and seven-column project media layouts.
+const imageSizes = {
+  half: 'auto, (width < 768px) calc(100vw - 1.5rem), (width < 990px) calc(50vw - 1rem), calc((7 * 100vw - 38rem) / 24)',
+  full: 'auto, (width < 990px) calc(100vw - 1.5rem), calc((7 * 100vw - 26rem) / 12)',
+};
 ---
 
 <project-component
@@ -38,15 +45,24 @@ const { title, index, projectCount, description, agency, roles, media } = Astro.
   </div>
   <div class="media">
     <span data-sentinel="start" aria-hidden="true"></span>
-    {media.map((item) => (
-      <div class="media-item" data-orientation={item.orientation} data-span={item.span}>
-        {item.type === 'image' ? (
-          <Image src={getProjectImage(item.name)} alt={title} />
-        ) : (
-          <Video video={item.name} />
-        )}
-      </div>
-    ))}
+    {media.map((item) => {
+      const image = item.type === 'image' ? getProjectImage(item.name) : null;
+      return (
+        <div class="media-item" data-orientation={item.orientation} data-span={item.span}>
+          {item.type === 'image' && image ? (
+            <Image
+              src={image}
+              alt={title}
+              loading="lazy"
+              widths={[...new Set(imageWidths.map((width) => Math.min(width, image.width)))]}
+              sizes={imageSizes[item.span]}
+            />
+          ) : item.type === 'video' && (
+            <Video video={item.name} />
+          )}
+        </div>
+      );
+    })}
     <span data-sentinel="end" aria-hidden="true"></span>
   </div>
 </project-component>
