@@ -1,0 +1,55 @@
+---
+import ArchiveMarquee from "@/components/ArchiveMarquee.astro";
+---
+
+<section>
+  <div class="top">
+    <h2>Archive</h2>
+    <p class="heading">2021 - Present</p>
+    <p>A curated collection of miscellaneous graphic, motion and web design work I've created over the course of my career.</p>
+  </div>
+  <ArchiveMarquee />
+</section>
+
+<style>
+  section {
+    background-color: var(--color-background);
+    padding-top: calc(var(--page-height-basis) * 0.5);
+  }
+  .top {
+    display: grid;
+    align-items: end;
+    align-content: end;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas:
+      "a a a a . . . . b b b b"
+      "c c c c . . . . b b b b";
+
+    @media (width < 990px) {
+      grid-template-areas:
+        "a a a a"
+        "c c c c"
+        "b b b b";
+    }
+  }
+  h2 {
+    grid-area: a;
+    color: var(--color-foreground-dimmed);
+    font-size: var(--font-size-heading-sm);
+  }
+  p:first-of-type {
+    grid-area: c;
+    font-size: var(--font-size-heading-sm);
+  }
+  p:last-of-type {
+    grid-area: b;
+    color: var(--color-foreground-dimmed);
+    font-size: var(--font-size-body);
+    align-self: end;
+
+    @media (width < 990px) {
+      margin-top: var(--spacing-03);
+    }
+  }
+</style>
