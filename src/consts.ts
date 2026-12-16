@@ -23,7 +23,11 @@ export const VIDEO_PLAYBACK_IDS = {
   'wepco-inspiration': 'X1YyYqwYhMuLCAOPyDfBOKHXW74300uZBRNugPMGi00KY',
   'wepco-services': '5qS02KH4s02148v0000joQE3wV7PlAo00xkFPBYoNc15I5WM',
   'wepco-showcase': 'Yeqk5sshP00YVZUEjrO1c1tsqpw156p48MZipkP3LdyQ',
-  'wepco-stamps': 'eNqC00h76Vo8B4uIvOh7chpS02gHK8Qji02jRMGUCTCmzQ'
+  'wepco-stamps': 'eNqC00h76Vo8B4uIvOh7chpS02gHK8Qji02jRMGUCTCmzQ',
+  'rembco-archive': 'd6O00varGFnv4dfpLzfmhnjcdek42tY2G9WPKVbFl01LU',
+  'm3-archive-2': 'wQ1DVcpPpkKZ1FSEspurWtBtFvZrYMRnAQ794kDVyW8',
+  'm3-archive-3': 'CQK02xIrw4G02UEN02i9fpsh1DHI9WfGqCElZc2pSHMAWE',
+  'shack-archive-2': 'GqtvTXN9XNSblEIwV1TLcfWPCNyxrvi6REf4YjydCTI',
 } as const;
 
 export type VideoName = keyof typeof VIDEO_PLAYBACK_IDS;
@@ -515,18 +519,6 @@ const demoArchiveImage = {
 
 const demoArchiveVideo = { type: 'video', name: 'demo' } as const;
 
-// export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
-//   { id: 'archive-01', title: 'Studio Studies', year: 2026, orientation: 'portrait', ...demoArchiveVideo },
-//   { id: 'archive-02', title: 'Web Explorations', year: 2026, orientation: 'landscape', ...demoArchiveImage },
-//   { id: 'archive-03', title: 'Motion Tests', year: 2025, orientation: 'square', ...demoArchiveVideo },
-//   { id: 'archive-04', title: 'Mobile Concepts', year: 2025, orientation: 'portrait', ...demoArchiveImage },
-//   { id: 'archive-05', title: 'Interaction Studies', year: 2024, orientation: 'landscape', ...demoArchiveVideo },
-//   { id: 'archive-06', title: 'Layout Studies', year: 2024, orientation: 'square', ...demoArchiveImage },
-//   { id: 'archive-07', title: 'Small Screens', year: 2023, orientation: 'portrait', ...demoArchiveVideo },
-//   { id: 'archive-08', title: 'Digital Sketches', year: 2022, orientation: 'landscape', ...demoArchiveImage },
-//   { id: 'archive-09', title: 'Early Experiments', year: 2021, orientation: 'square', ...demoArchiveImage },
-// ];
-
 export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
   {
     id: 'wt-archive-2',
@@ -560,7 +552,9 @@ export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
     title: 'Rembco',
     year: 2025,
     orientation: 'portrait',
-    ...demoArchiveVideo
+    type: 'video',
+    name: 'rembco-archive',
+    // ...demoArchiveVideo
   },
   {
     id: 'ohb-archive-1',
@@ -603,7 +597,9 @@ export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
     title: 'Make Me Modern',
     year: 2025,
     orientation: 'square',
-    ...demoArchiveVideo
+    type: 'video',
+    name: 'm3-archive-2',
+    // ...demoArchiveVideo
   },
   {
     id: 'shack-archive-1',
@@ -655,7 +651,9 @@ export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
     title: 'Make Me Modern',
     year: 2025,
     orientation: 'portrait',
-    ...demoArchiveVideo
+    type: 'video',
+    name: 'm3-archive-3',
+    // ...demoArchiveVideo
   },
   {
     id: 'sims-archive-2',
@@ -666,15 +664,15 @@ export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
     name: 'sims-archive-2',
     alt: 'Detailed view of the footer component from the The Sims merch store'
   },
-  {
-    id: 'mcnabb-archive-3',
-    title: 'The McNabb Center',
-    year: 2024,
-    orientation: 'landscape',
-    type: 'image',
-    name: 'mcnabb-archive-3',
-    alt: 'Desktop view of the The McNabb Center website About page'
-  },
+  // {
+  //   id: 'mcnabb-archive-3',
+  //   title: 'The McNabb Center',
+  //   year: 2024,
+  //   orientation: 'landscape',
+  //   type: 'image',
+  //   name: 'mcnabb-archive-3',
+  //   alt: 'Desktop view of the The McNabb Center website About page'
+  // },
   {
     id: 'ambition-archive-1',
     title: 'Ambition',
@@ -734,6 +732,8 @@ export const ARCHIVE_ITEMS: readonly ArchiveTile[] = [
     title: 'Shake Shack',
     year: 2023,
     orientation: 'square',
-    ...demoArchiveVideo
+    type: 'video',
+    name: 'shack-archive-2',
+    // ...demoArchiveVideo
   },
 ];

@@ -172,7 +172,7 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
   import { MediaController } from 'media-chrome';
   import { supportsAttributeFunction } from '@/utils';
 
-  const PLAY_THRESHOLD = 0.25;
+  const PLAY_THRESHOLD = 0.01;
 
   class VideoPlayer extends MediaController {
     #playObserver: IntersectionObserver | null = null;

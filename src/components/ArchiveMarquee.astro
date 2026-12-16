@@ -1,29 +1,13 @@
 ---
-import { Image } from 'astro:assets';
-import Video from '@/components/Video.astro';
-import { ARCHIVE_ITEMS, getArchiveImage } from '@/consts';
+import MarqueeItem from '@/components/MarqueeItem.astro';
+import { ARCHIVE_ITEMS } from '@/consts';
 ---
 
 <archive-marquee>
   <div class="viewport" data-viewport role="region" aria-label="Archive tiles" tabindex="0">
     <ul class="track" data-track role="list">
       {ARCHIVE_ITEMS.map((item) => (
-        <li class="tile" data-tile={item.id} data-orientation={item.orientation}
-          tabindex={item.type === 'image' ? 0 : -1}>
-          <figure>
-            {item.type === 'image' ? (
-              <Image src={getArchiveImage(item.name)} alt={item.alt} loading="lazy"
-                widths={[240, 320, 480, 640, 960, 1280]}
-                sizes={item.orientation === 'landscape' ? '(max-width: 768px) 66vw, clamp(13rem, 40vw, 32rem)' : '(max-width: 768px) 80vw, clamp(10rem, 33vw, 24rem)'} />
-            ) : (
-              <Video video={item.name} />
-            )}
-            <figcaption class="caption">
-              <span>{item.title}</span>
-              <span class="year">{item.year}</span>
-            </figcaption>
-          </figure>
-        </li>
+        <MarqueeItem item={item} />
       ))}
     </ul>
   </div>
@@ -40,10 +24,16 @@ import { ARCHIVE_ITEMS, getArchiveImage } from '@/consts';
 
   .viewport {
     overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: 0px;
+  }
+
+  .viewport::-webkit-scrollbar {
+    display: none;
   }
 
   archive-marquee[data-looping] .viewport {
-    overflow: clip;
+    overflow-x: clip;
   }
 
   .track {
@@ -51,71 +41,6 @@ import { ARCHIVE_ITEMS, getArchiveImage } from '@/consts';
     align-items: flex-start;
     gap: clamp(.5rem, 1vw, 1rem);
     inline-size: max-content;
-  }
-
-  .tile {
-    --tile-width: clamp(10rem, 33vw, 24rem);
-    --video-player-aspect-ratio: 1 / 1;
-    flex: none;
-    inline-size: var(--tile-width);
-
-    @media (width < 768px) {
-      --tile-width: min(40rem, 66vw);
-    }
-  }
-
-  .tile[data-orientation="portrait"] {
-    --video-player-aspect-ratio: 1215 / 1620;
-  }
-
-  .tile[data-orientation="landscape"] {
-    --tile-width: clamp(13rem, 40vw, 32rem);
-    --video-player-aspect-ratio: 16 / 9;
-
-    @media (width < 768px) {
-      --tile-width: min(60rem, 80vw);
-    }
-  }
-
-  figure {
-    margin: 0;
-  }
-
-  img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: var(--video-player-aspect-ratio);
-    object-fit: cover;
-    border-radius: var(--border-radius-global);
-  }
-
-  .caption {
-    display: grid;
-    gap: var(--spacing-005);
-    margin-block-start: var(--spacing-01);
-    font-size: var(--font-size-body-sm);
-    opacity: 0;
-  }
-
-  .tile:focus-within .caption {
-    opacity: 1;
-  }
-
-  @media (hover: hover) {
-    .tile:hover .caption {
-      opacity: 1;
-    }
-  }
-
-  .year {
-    color: var(--color-foreground-dimmed);
-  }
-
-  .tile:focus-visible,
-  .viewport:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -2px;
   }
 </style>
 

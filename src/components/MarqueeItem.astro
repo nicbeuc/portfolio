@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import Video from '@/components/Video.astro';
+import { getArchiveImage } from '@/consts';
+
+const { item } = Astro.props;
+
+const widths = [240, 320, 480, 640, 960, 1280];
+const sizes = {
+  landscape: {
+    mobile: '66vw',
+    desktop: 'clamp(13rem, 50vw, 35rem)',
+  },
+  default: {
+    mobile: '80vw',
+    desktop: 'clamp(10rem, 35vw, 28rem)',
+  },
+}
+const landscapeSizes = `(max-width: 768px) ${sizes.landscape.mobile}, ${sizes.landscape.desktop}`;
+const defaultSizes = `(max-width: 768px) ${sizes.default.mobile}, ${sizes.default.desktop}`;
+---
+
+<li
+  class="tile"
+  data-tile={item.id}
+  data-orientation={item.orientation}
+tabindex={item.type === 'image' ? 0 : -1}
+  style={`
+    --tile-width-desktop: ${item.orientation === 'landscape' ? sizes.landscape.desktop : sizes.default.desktop};
+    --tile-width-mobile: ${item.orientation === 'landscape' ? sizes.landscape.mobile : sizes.default.mobile};
+  `}
+>
+  <figure>
+    {item.type === 'image' ? (
+      <Image
+        src={getArchiveImage(item.name)}
+        alt={item.alt}
+        loading="lazy"
+        widths={widths}
+        sizes={item.orientation === 'landscape' ? landscapeSizes : defaultSizes}
+      />
+    ) : (
+      <Video video={item.name} />
+    )}
+    <figcaption class="caption">
+      <span>{item.title}</span>
+      <span class="year">{item.year}</span>
+    </figcaption>
+  </figure>
+</li>
+
+<style>
+  .tile {
+    --tile-width: var(--tile-width-desktop);
+    --tile-caption-translate-distance: -8px;
+    --video-player-aspect-ratio: 1 / 1;
+    flex: none;
+    inline-size: var(--tile-width);
+
+    @media (width < 768px) {
+      --tile-width: var(--tile-width-mobile);
+    }
+  }
+
+  .tile[data-orientation="portrait"] {
+    --video-player-aspect-ratio: 1215 / 1620;
+  }
+
+  .tile[data-orientation="landscape"] {
+    --video-player-aspect-ratio: 16 / 9;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: var(--video-player-aspect-ratio);
+    object-fit: cover;
+    border-radius: var(--border-radius-global);
+  }
+
+  .caption {
+    display: grid;
+    gap: var(--spacing-005);
+    margin-block-start: var(--spacing-015);
+    font-size: var(--font-size-body-sm);
+
+    @media (width < 768px) {
+      margin-block-start: var(--spacing-01);
+    }
+
+    @media (hover: hover) {
+      will-change: opacity, filter, transform;
+      opacity: 0.001;
+      transform: translate3d(0, var(--tile-caption-translate-distance), 0);
+      filter: blur(var(--blur-strength-default));
+      transition: all var(--duration-fast) var(--ease-out-quart);
+    }
+  }
+
+  .tile:focus-within .caption {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (hover: hover) {
+    .tile:hover .caption {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0);
+    }
+  }
+
+  .year {
+    color: var(--color-foreground-dimmed);
+  }
+
+  .tile:focus-visible {
+    /* outline: 2px solid currentColor; */
+    outline-offset: 4px;
+  }
+</style>
