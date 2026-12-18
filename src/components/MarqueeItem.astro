@@ -1,14 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import Image from '@/components/Image.astro';
 import Video from '@/components/Video.astro';
-import { getArchiveImage } from '@/consts';
 
 const { item } = Astro.props;
 
 const widths = [240, 320, 480, 640, 960, 1280];
 const sizes = {
   landscape: {
-    mobile: '66vw',
+    mobile: '80vw',
     desktop: 'clamp(13rem, 50vw, 35rem)',
   },
   default: {
@@ -24,36 +23,34 @@ const defaultSizes = `(max-width: 768px) ${sizes.default.mobile}, ${sizes.defaul
   class="tile"
   data-tile={item.id}
   data-orientation={item.orientation}
-tabindex={item.type === 'image' ? 0 : -1}
+  tabindex={item.type === 'image' ? 0 : -1}
   style={`
     --tile-width-desktop: ${item.orientation === 'landscape' ? sizes.landscape.desktop : sizes.default.desktop};
     --tile-width-mobile: ${item.orientation === 'landscape' ? sizes.landscape.mobile : sizes.default.mobile};
   `}
 >
-  <figure>
-    {item.type === 'image' ? (
-      <Image
-        src={getArchiveImage(item.name)}
-        alt={item.alt}
-        loading="lazy"
-        widths={widths}
-        sizes={item.orientation === 'landscape' ? landscapeSizes : defaultSizes}
-      />
-    ) : (
-      <Video video={item.name} />
-    )}
-    <figcaption class="caption">
-      <span>{item.title}</span>
-      <span class="year">{item.year}</span>
-    </figcaption>
-  </figure>
+  {item.type === 'image' ? (
+    <Image
+      imageName={item.name}
+      alt={item.alt}
+      loading="lazy"
+      widths={widths}
+      sizes={item.orientation === 'landscape' ? landscapeSizes : defaultSizes}
+    />
+  ) : (
+    <Video video={item.name} />
+  )}
+  <figcaption class="caption">
+    <span>{item.title}</span>
+    <span class="year">{item.year}</span>
+  </figcaption>
 </li>
 
 <style>
   .tile {
     --tile-width: var(--tile-width-desktop);
     --tile-caption-translate-distance: -8px;
-    --video-player-aspect-ratio: 1 / 1;
+    --media-aspect-ratio: 1 / 1;
     flex: none;
     inline-size: var(--tile-width);
 
@@ -63,24 +60,11 @@ tabindex={item.type === 'image' ? 0 : -1}
   }
 
   .tile[data-orientation="portrait"] {
-    --video-player-aspect-ratio: 1215 / 1620;
+    --media-aspect-ratio: 1215 / 1620;
   }
 
   .tile[data-orientation="landscape"] {
-    --video-player-aspect-ratio: 16 / 9;
-  }
-
-  figure {
-    margin: 0;
-  }
-
-  img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: var(--video-player-aspect-ratio);
-    object-fit: cover;
-    border-radius: var(--border-radius-global);
+    --media-aspect-ratio: 16 / 9;
   }
 
   .caption {

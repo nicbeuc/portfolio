@@ -1,6 +1,6 @@
 ---
-import { getProjectImage, type ProjectMedia } from '@/consts';
-import { Image } from 'astro:assets'
+import type { ProjectMedia } from '@/consts';
+import Image from '@/components/Image.astro';
 import Video from '@/components/Video.astro';
 
 interface Props {
@@ -15,7 +15,7 @@ const { title, media } = Astro.props;
   {media.map((item) => (
     <div class="media-item" data-orientation={item.orientation}>
       {item.type === 'image' ? (
-        <Image src={getProjectImage(item.name)} alt={title} />
+        <Image imageName={item.name} alt={title} />
       ) : (
         <Video video={item.name} />
       )}
@@ -82,13 +82,13 @@ const { title, media } = Astro.props;
   }
 
   .media-item {
-    --video-player-aspect-ratio: 16 / 9;
+    --media-aspect-ratio: 16 / 9;
     grid-column: 1 / -1;
     width: 100%;
     overflow: hidden;
 
     &[data-orientation="portrait"] {
-      --video-player-aspect-ratio: 118 / 135;
+      --media-aspect-ratio: 118 / 135;
       grid-column: span 1;
     }
   }
@@ -99,8 +99,8 @@ const { title, media } = Astro.props;
   }
 
   .media-item img {
-    aspect-ratio: var(--video-player-aspect-ratio);
-    height: auto;
+    height: 100%;
+    width: 100%;
     object-fit: cover;
     border-radius: var(--border-radius-global);
   }

@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 /**
  * Checks if the user has enabled reduced motion.
  * @returns True if the user has enabled reduced motion, false otherwise.

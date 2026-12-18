@@ -1,5 +1,3 @@
-import type { ImageMetadata } from 'astro';
-
 /* Video Lookup */
 
 export const VIDEO_PLAYBACK_IDS = {
@@ -41,27 +39,6 @@ export const VIDEOS = Object.fromEntries(
     },
   ]),
 ) as Record<VideoName, { playbackId: string; thumbnailUrl: string }>;
-
-/* Project Images */
-
-const PROJECT_IMAGE_MODULES = import.meta.glob<ImageMetadata>(
-  './assets/project-images/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true, import: 'default' },
-);
-
-export const PROJECT_IMAGES = Object.fromEntries(
-  Object.entries(PROJECT_IMAGE_MODULES).map(([path, image]) => {
-    const filename = path.split('/').pop()!;
-    const name = filename.replace(/\.[^.]+$/, '');
-    return [name, image];
-  }),
-);
-
-export function getProjectImage(name: string) {
-  const image = PROJECT_IMAGES[name];
-  if (!image) throw new Error(`Unknown project image: ${name}`);
-  return image;
-}
 
 /* Projects */
 
@@ -477,27 +454,6 @@ export const PROJECTS: Project[] = [
 ];
 
 /* Archive */
-
-/* Archive Images */
-
-const ARCHIVE_IMAGE_MODULES = import.meta.glob<ImageMetadata>(
-  './assets/archive-images/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true, import: 'default' },
-);
-
-export const ARCHIVE_IMAGES = Object.fromEntries(
-  Object.entries(ARCHIVE_IMAGE_MODULES).map(([path, image]) => {
-    const filename = path.split('/').pop()!;
-    const name = filename.replace(/\.[^.]+$/, '');
-    return [name, image];
-  }),
-);
-
-export function getArchiveImage(name: string) {
-  const image = ARCHIVE_IMAGES[name];
-  if (!image) throw new Error(`Unknown archive image: ${name}`);
-  return image;
-}
 
 /* Archive Types */
 

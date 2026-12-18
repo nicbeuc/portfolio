@@ -38,8 +38,6 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
     <img
       src={thumbnailUrl}
       slot="poster"
-      width="100%"
-      height="100%"
       alt=""
       fetchpriority={preload ? 'high' : undefined}
       loading={preload ? 'eager' : 'lazy'}
@@ -61,7 +59,7 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
   .video {
     --__video-player-button-size: var(--video-player-button-size, clamp(1.25rem, 2vw, 1.5rem));
     --__video-player-border-radius: var(--video-player-border-radius, var(--border-radius-global));
-    --__video-player-aspect-ratio: var(--video-player-aspect-ratio, 16 / 9);
+    --__video-player-aspect-ratio: var(--media-aspect-ratio, 16 / 9);
     --media-control-background: hsl(0 0 100% / .1);
     --media-control-hover-background: hsl(0 0 100% / .25);
     --media-button-icon-width: calc(var(--__video-player-button-size) * .5);
@@ -114,7 +112,16 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
     mix-blend-mode: exclusion;
   }
 
+  .video,
+  video-player {
+    overflow-anchor: none;
+  }
+
   video-player img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
   }
 
@@ -164,6 +171,7 @@ const { playbackId, thumbnailUrl } = VIDEOS[video];
     transform: rotate(-90deg);
     transform-origin: center;
     stroke-dasharray: var(--video-player-progress, 1) 1;
+    /* transition: stroke-dasharray 0.25s linear; */
   }
 </style>
 

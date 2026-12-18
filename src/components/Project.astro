@@ -1,6 +1,6 @@
 ---
-import { getProjectImage, type ProjectMedia, type ProjectRole } from '@/consts';
-import { Image } from 'astro:assets'
+import { type ProjectMedia, type ProjectRole } from '@/consts';
+import Image from '@/components/Image.astro';
 import Video from '@/components/Video.astro';
 
 interface Props {
@@ -16,7 +16,6 @@ interface Props {
 const { title, index, projectCount, description, agency, roles, media } = Astro.props;
 
 const imageWidths = [320, 480, 640, 960, 1280, 1600, 1920, 2560];
-// Match the stacked, two-up, and seven-column project media layouts.
 const imageSizes = {
   half: 'auto, (width < 768px) calc(100vw - 1.5rem), (width < 990px) calc(50vw - 1rem), calc((7 * 100vw - 38rem) / 24)',
   full: 'auto, (width < 990px) calc(100vw - 1.5rem), calc((7 * 100vw - 26rem) / 12)',
@@ -46,16 +45,14 @@ const imageSizes = {
   <div class="media">
     <span data-sentinel="start" aria-hidden="true"></span>
     {media.map((item) => {
-      const image = item.type === 'image' ? getProjectImage(item.name) : null;
       return (
         <div class="media-item" data-orientation={item.orientation} data-span={item.span}>
-          {item.type === 'image' && image ? (
+          {item.type === 'image' ? (
             <Image
-              src={image}
+              imageName={item.name}
               alt={title}
-              loading="lazy"
-              widths={[...new Set(imageWidths.map((width) => Math.min(width, image.width)))]}
-              sizes={imageSizes[item.span]}
+              widths={imageWidths}
+              sizes={item.span === 'half' ? imageSizes.half : imageSizes.full}
             />
           ) : item.type === 'video' && (
             <Video video={item.name} />
@@ -288,15 +285,14 @@ const imageSizes = {
   }
 
   .media-item {
-    --video-player-aspect-ratio: 16 / 9;
+    --media-aspect-ratio: 16 / 9;
     grid-column: 1 / -1;
     width: 100%;
     overflow: hidden;
 
     &[data-orientation="portrait"] {
-      --video-player-aspect-ratio: 118 / 135;
+      --media-aspect-ratio: 118 / 135;
     }
-
 
     @media (width >= 768px) {
       &[data-span="half"] {
@@ -328,17 +324,14 @@ const imageSizes = {
     }
   }
 
-  .media-item img,
-  .media-item :global(.video) {
-    width: 100%;
-    min-height: 100%;
+  .media-item {
+    min-width: 0;
+    min-height: 0;
   }
 
-  .media-item img {
-    aspect-ratio: var(--video-player-aspect-ratio);
-    height: auto;
-    object-fit: cover;
-    border-radius: var(--border-radius-global);
+  .media-item :global(figure),
+  .media-item :global(.video) {
+    width: 100%;
   }
 </style>
 
